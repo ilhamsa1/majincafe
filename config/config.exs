@@ -67,7 +67,7 @@ import_config "#{config_env()}.exs"
 config :uuid_v7,
   default_generator: UUIDv7.TimeOrderedGenerator
 
-config :phnx, Phnx.Repo,
+config :majincafe, Majincafe.Repo,
   start_apps_before_migration: [:uuid_v7],
   migration_primary_key: [type: :binary_id],
   migration_foreign_key: [type: :binary_id]

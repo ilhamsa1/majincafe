@@ -1,4 +1,5 @@
 defmodule MajincafeWeb.Router do
+  # alias Hex.API.Auth
   use MajincafeWeb, :router
 
   pipeline :browser do
@@ -12,6 +13,8 @@ defmodule MajincafeWeb.Router do
 
   pipeline :api do
     plug :accepts, ["json"]
+    plug :fetch_session
+
   end
 
   scope "/", MajincafeWeb do
@@ -24,6 +27,17 @@ defmodule MajincafeWeb.Router do
   # scope "/api", MajincafeWeb do
   #   pipe_through :api
   # end
+
+  scope "/api", MajincafeWeb.Api do
+    pipe_through :api
+
+    post "/otp/request", Auth.OtpController, :request
+    post "/otp/verify", Auth.OtpController, :verify
+
+    resources "/users", Auth.UserController, except: [:new, :edit]
+
+    post "/cafes/register", Cafe.RegisterController, :register
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:majincafe, :dev_routes) do

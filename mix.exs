@@ -59,7 +59,8 @@ defmodule Majincafe.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.1.1"},
       {:bandit, "~> 1.5"},
-      {:uuid_v7, "~> 0.6.0"}
+      {:uuid_v7, "~> 0.6.0"},
+      {:bcrypt_elixir, "~> 3.3.2"},
     ]
   end
 
