@@ -8,9 +8,9 @@ defmodule MajincafeWeb.Api.Cafe.CafeController do
     case Users.authenticate_user(email, password) do
       {:ok, user} ->
         path = conn.request_path
-        IO.inspect('token', label: "tokesn")
+        # IO.inspect('token', label: "tokesn")
         token = Majincafe.Signer.generate_token(path, user)
-        IO.inspect(token, label: "token")
+        # IO.inspect(token, label: "token")
 
         conn
         |> put_status(:ok)

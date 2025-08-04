@@ -101,4 +101,9 @@ defmodule Majincafe.Accounts do
   def change_user(%User{} = user, attrs \\ %{}) do
     User.changeset(user, attrs)
   end
+
+  @spec get_user_by_id(any()) :: any()
+  def get_user_by_id(id) do
+    Repo.get(Majincafe.Accounts.User, id)
+  end
 end

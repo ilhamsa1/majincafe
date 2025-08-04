@@ -36,8 +36,9 @@ defmodule MajincafeWeb.Router do
 
     resources "/users", Auth.UserController, except: [:new, :edit]
 
-    post "/cafes/register", Cafe.RegisterController, :register
-    post "/cafes/login", Cafe.CafeController, :login
+    get "/session", Auth.UserController, :session
+    post "/register", Cafe.RegisterController, :register
+    post "/login", Cafe.CafeController, :login
 
   end
 

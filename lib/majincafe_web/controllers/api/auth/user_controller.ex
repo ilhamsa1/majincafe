@@ -40,4 +40,26 @@ defmodule MajincafeWeb.Api.Auth.UserController do
       send_resp(conn, :no_content, "")
     end
   end
+
+  def session(conn, _params) do
+    api_secret = System.get_env("JWT_SECRET_KEY") || "default_secret"
+    signer = Joken.Signer.create("HS256", api_secret)
+    # IO.inspect(get_req_header(conn, "authorization"), label: "conXn")
+
+    with ["Bearer " <> token] <- get_req_header(conn, "authorization"),
+       {:ok, claims} <- Majincafe.Signer.verify_and_validate(token, signer),
+       %Majincafe.Accounts.User{} = user <- Accounts.get_user_by_id(claims["sub"]) do
+    conn
+    |> put_status(:ok)
+    |> json(%{
+      message: "Session valid",
+      user: %{id: user.id, email: user.email}
+    })
+  else
+    _ ->
+      conn
+      |> put_status(:unauthorized)
+      |> json(%{error: "Invalid or expired token"})
+  end
+  end
 end

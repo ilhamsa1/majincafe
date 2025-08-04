@@ -20,6 +20,7 @@ defmodule Majincafe.Signer do
       "bodyHash" => sha256(Jason.encode!(%{
         id: user.id,
         email: user.email,
+        phone_number: user.phone_number,
         role: user.role
       }))
     }
@@ -42,6 +43,17 @@ defmodule Majincafe.Signer do
 
   #   Majincafe.Token.generate_and_sign!(claims, signer)
   # end
+
+  def verify_token(token) do
+    api_secret = System.get_env("JWT_SECRET_KEY") || "default_secret"
+
+    token
+    |> JOSE.JWT.verify_strict(api_secret, ["HS256"])
+    |> case do
+      {true, jwt, _} -> {:ok, jwt.fields}
+      _ -> {:error, :invalid_token}
+    end
+  end
 
   defp sha256(content) when is_map(content) do
     content
