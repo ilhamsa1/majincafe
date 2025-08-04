@@ -37,6 +37,8 @@ defmodule MajincafeWeb.Router do
     resources "/users", Auth.UserController, except: [:new, :edit]
 
     post "/cafes/register", Cafe.RegisterController, :register
+    post "/cafes/login", Cafe.CafeController, :login
+
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development

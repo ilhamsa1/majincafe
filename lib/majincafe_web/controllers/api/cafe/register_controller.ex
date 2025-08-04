@@ -5,7 +5,7 @@ defmodule MajincafeWeb.Api.Cafe.RegisterController do
   alias Majincafe.Accounts.User
   alias Majincafe.Cafes.{Cafe, Staff}
   alias Majincafe.Repo
-  import MajincafeWeb.Gettext
+  # import MajincafeWeb.Gettext
 
   action_fallback MajincafeWeb.FallbackController
 
