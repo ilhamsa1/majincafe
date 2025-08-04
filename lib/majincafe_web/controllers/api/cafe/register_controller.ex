@@ -84,22 +84,22 @@ defmodule MajincafeWeb.Api.Cafe.RegisterController do
     |> Repo.insert()
   end
 
-  # defp clean(%_{} = struct), do: Map.drop(struct |> Map.from_struct(), [:__meta__, :__struct__])
+  # # defp clean(%_{} = struct), do: Map.drop(struct |> Map.from_struct(), [:__meta__, :__struct__])
 
-  defp clean(data) when is_map(data) do
-    data
-    |> Enum.map(fn
-      {k, %Ecto.Association.NotLoaded{}} -> {k, nil}
-      {k, %_{} = struct} -> {k, clean(Map.from_struct(struct))}
-      {k, v} when is_map(v) -> {k, clean(v)}
-      {k, v} when is_list(v) -> {k, Enum.map(v, &clean/1)}
-      {k, v} -> {k, v}
-    end)
-    |> Enum.into(%{})
-  end
+  # defp clean(data) when is_map(data) do
+  #   data
+  #   |> Enum.map(fn
+  #     {k, %Ecto.Association.NotLoaded{}} -> {k, nil}
+  #     {k, %_{} = struct} -> {k, clean(Map.from_struct(struct))}
+  #     {k, v} when is_map(v) -> {k, clean(v)}
+  #     {k, v} when is_list(v) -> {k, Enum.map(v, &clean/1)}
+  #     {k, v} -> {k, v}
+  #   end)
+  #   |> Enum.into(%{})
+  # end
 
-  defp clean(data) when is_list(data), do: Enum.map(data, &clean/1)
-  defp clean(data), do: data
+  # defp clean(data) when is_list(data), do: Enum.map(data, &clean/1)
+  # defp clean(data), do: data
 
   def translate_error({msg, opts}) do
     # Format human readable error

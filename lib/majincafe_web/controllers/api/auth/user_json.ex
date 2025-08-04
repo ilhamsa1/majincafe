@@ -21,7 +21,7 @@ defmodule MajincafeWeb.Api.Auth.UserJSON do
       name: user.name,
       email: user.email,
       phone_number: user.phone_number,
-      password_hash: user.password_hash,
+      password: user.password,
       role: user.role,
       is_active: user.is_active
     }
