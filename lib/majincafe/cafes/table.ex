@@ -8,7 +8,7 @@ defmodule Majincafe.Cafes.Table do
 
   @derive {
     Flop.Schema,
-    filterable: [:cafe_id, :table_number, :status, :location, :is_active],
+    filterable: [:cafe_id, :table_number, :status, :location, :is_active, :deleted_at],
     sortable: [:table_number, :capacity, :inserted_at],
     default_limit: 10,
     max_limit: 50

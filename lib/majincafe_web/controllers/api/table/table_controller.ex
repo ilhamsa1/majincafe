@@ -4,6 +4,8 @@ defmodule MajincafeWeb.Api.Table.TableController do
   alias Majincafe.Tables
   alias MajincafeWeb.Api.Table.TableJson
 
+	action_fallback MajincafeWeb.FallbackController
+
   def index(conn, params) do
 		cafe_id = conn.assigns.current_user.staff.cafe_id
 
@@ -65,37 +67,69 @@ defmodule MajincafeWeb.Api.Table.TableController do
 		end
 	end
 
-	# def update(conn, %{"id" => id} = params) do
-	# 	cafe_id = conn.assigns.current_user.staff.cafe_id
+	def update(conn, %{"id" => id} = params) do
+		cafe_id = conn.assigns.current_user.staff.cafe_id
 
-	# 	case Tables.get_table_by_id_and_cafe(id, cafe_id) do
-	# 		nil ->
-	# 			conn
-	# 			|> put_status(:not_found)
-	# 			|> json(%{message: "Table not found"})
+		case Tables.get_table_by_id_and_cafe(id, cafe_id) do
+			nil ->
+				conn
+				|> put_status(:not_found)
+				|> json(%{message: "Table not found"})
 
-	# 		table ->
-	# 			case Tables.update_table(table, params) do
-	# 				{:ok, updated_table} ->
-	# 					conn
-	# 					|> put_status(:ok)
-	# 					|> json(%{
-	# 						message: "Table updated successfully",
-	# 						data: TableJson.data(updated_table)
-	# 					})
+			table ->
+				case Tables.update_table(table, params) do
+					{:ok, updated_table} ->
+						conn
+						|> put_status(:ok)
+						|> json(%{
+							message: "Table updated successfully",
+							data: TableJson.data(updated_table)
+						})
 
-	# 				{:error, changeset} ->
-	# 					conn
-	# 					|> put_status(:unprocessable_entity)
-	# 					|> json(%{
-	# 						message: "Failed to update table",
-	# 						errors: Ecto.Changeset.traverse_errors(changeset, fn {msg, opts} ->
-	# 							Enum.reduce(opts, msg, fn {key, value}, acc ->
-	# 								String.replace(acc, "%{#{key}}", to_string(value))
-	# 							end)
-	# 						end)
-	# 					})
-	# 			end
-	# 	end
-	# end
+					{:error, changeset} ->
+						conn
+						|> put_status(:unprocessable_entity)
+						|> json(%{
+							message: "Failed to update table",
+							errors: Ecto.Changeset.traverse_errors(changeset, fn {msg, opts} ->
+								Enum.reduce(opts, msg, fn {key, value}, acc ->
+									String.replace(acc, "%{#{key}}", to_string(value))
+								end)
+							end)
+						})
+				end
+		end
+	end
+
+	def delete(conn, %{"id" => id}) do
+		current_cafe_id = conn.assigns.current_user.staff.cafe_id
+
+		case Tables.get_table_by_id_and_cafe(id, current_cafe_id) do
+			nil ->
+				conn
+				|> put_status(:not_found)
+				|> json(%{error: "Table not found or access denied"})
+
+				table ->
+				case Tables.soft_delete_table(table.id) do
+					{:ok, _updated} ->
+						conn
+						|> put_status(:ok)
+						|> json(%{message: "Table deleted successfully"})
+
+					{:error, changeset} ->
+						conn
+						|> put_status(:unprocessable_entity)
+						|> json(%{
+							message: "Failed to delete table",
+							errors: Ecto.Changeset.traverse_errors(changeset, fn {msg, opts} ->
+								Enum.reduce(opts, msg, fn {key, value}, acc ->
+									String.replace(acc, "%{#{key}}", to_string(value))
+								end)
+							end)
+						})
+				end
+		end
+	end
+
 end

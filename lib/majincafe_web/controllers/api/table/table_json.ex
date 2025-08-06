@@ -7,6 +7,7 @@ defmodule MajincafeWeb.Api.Table.TableJson do
 
   def data(%Table{} = table) do
     %{
+      id: table.id,
       table_number: table.table_number,
       capacity: table.capacity,
       qr_code: table.qr_code,
@@ -16,6 +17,7 @@ defmodule MajincafeWeb.Api.Table.TableJson do
       last_cleaned: table.last_cleaned,
       last_cleaned_by: table.last_cleaned_by,
       inserted_at: table.inserted_at,
+      deleted_at: table.deleted_at
     }
   end
 end

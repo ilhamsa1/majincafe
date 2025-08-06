@@ -58,6 +58,8 @@ defmodule MajincafeWeb.Router do
       get "/session", Auth.UserController, :session
       get "/tables", Table.TableController, :index
       post "/tables", Table.TableController, :create
+      put "/tables/:id", Table.TableController, :update
+      delete "/tables/:id", Table.TableController, :delete
       # post "/register", Cafe.RegisterController, :register
       # post "/login", Cafe.CafeController, :login
     end
