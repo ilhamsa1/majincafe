@@ -9,14 +9,15 @@ defmodule MajincafeWeb.Api.Cafe.CafeController do
       {:ok, user} ->
         path = conn.request_path
         # IO.inspect('token', label: "tokesn")
-        token = Majincafe.Signer.generate_token(path, user)
+        access_token = Majincafe.Signer.generate_token(path, user)
         # IO.inspect(token, label: "token")
-
+        refresh_token = Majincafe.Signer.generate_refresh_token(user)
         conn
         |> put_status(:ok)
         |> json(%{
           message: "Login successful",
-          token: token,
+          access_token: access_token,
+          refresh_token: refresh_token,
           user: %{id: user.id, email: user.email}
         })
 

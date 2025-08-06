@@ -61,7 +61,8 @@ defmodule Majincafe.MixProject do
       {:bandit, "~> 1.5"},
       {:uuid_v7, "~> 0.6.0"},
       {:bcrypt_elixir, "~> 3.3.2"},
-      {:joken, "~> 2.6"}
+      {:joken, "~> 2.6"},
+      {:flop, "~> 0.26.1"},
     ]
   end
 

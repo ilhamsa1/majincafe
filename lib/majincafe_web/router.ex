@@ -14,8 +14,13 @@ defmodule MajincafeWeb.Router do
   pipeline :api do
     plug :accepts, ["json"]
     plug :fetch_session
-
   end
+
+  pipeline :api_protected do
+    plug :accepts, ["json"]
+    plug MajincafeWeb.Plugs.Authenticate
+  end
+
 
   scope "/", MajincafeWeb do
     pipe_through :browser
@@ -34,13 +39,28 @@ defmodule MajincafeWeb.Router do
     post "/otp/request", Auth.OtpController, :request
     post "/otp/verify", Auth.OtpController, :verify
 
-    resources "/users", Auth.UserController, except: [:new, :edit]
+    # resources "/users", Auth.UserController, except: [:new, :edit]
+    post "/refresh-token", Auth.AuthController, :refresh
 
-    get "/session", Auth.UserController, :session
+    # get "/session", Auth.UserController, :session
     post "/register", Cafe.RegisterController, :register
     post "/login", Cafe.CafeController, :login
-
   end
+
+    scope "/api", MajincafeWeb.Api do
+      pipe_through [:api, :api_protected]
+
+      # post "/otp/request", Auth.OtpController, :request
+      # post "/otp/verify", Auth.OtpController, :verify
+
+      # resources "/users", Auth.UserController, except: [:new, :edit]
+
+      get "/session", Auth.UserController, :session
+      get "/tables", Table.TableController, :index
+      post "/tables", Table.TableController, :create
+      # post "/register", Cafe.RegisterController, :register
+      # post "/login", Cafe.CafeController, :login
+    end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:majincafe, :dev_routes) do

@@ -17,6 +17,8 @@ defmodule Majincafe.Accounts.User do
     field :is_active, :boolean, default: false
     field :deleted_at, :utc_datetime
 
+    has_one :staff, Majincafe.Cafes.Staff
+
     timestamps(type: :utc_datetime)
   end
 
